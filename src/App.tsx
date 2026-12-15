@@ -31,7 +31,6 @@ function App() {
   const [formSent, setFormSent] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const portraitSectionRef = useRef<HTMLElement>(null);
 
   const visiblePhotos = useMemo(
     () => fieldwork.map((photo, index) => ({ ...photo, index })).filter((photo) => filter === "all" || photo.category === filter),
@@ -57,27 +56,6 @@ function App() {
     }, { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.15, 0.35, 0.6] });
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const section = portraitSectionRef.current;
-    const image = section?.querySelector<HTMLElement>(".scroll-portrait");
-    if (!section || !image) return;
-    let frame = 0;
-    const updateScale = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const rect = section.getBoundingClientRect();
-        const distance = Math.max(1, section.offsetHeight - window.innerHeight);
-        const progress = Math.min(1, Math.max(0, -rect.top / distance));
-        const eased = progress * progress * (3 - 2 * progress);
-        image.style.setProperty("--portrait-scale", String(0.28 + eased * 0.82));
-      });
-    };
-    updateScale();
-    window.addEventListener("scroll", updateScale, { passive: true });
-    window.addEventListener("resize", updateScale);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", updateScale); window.removeEventListener("resize", updateScale); };
   }, []);
 
   useEffect(() => {
@@ -161,30 +139,6 @@ function App() {
             className="akib-helix"
           />
         </div>
-
-        <section className="personal-intro" aria-label="Introduction">
-          <div className="personal-intro-inner">
-            <div className="intro-label">MD. AKIB HASAN <span>— A PERSONAL INTRODUCTION</span></div>
-            <h1>Founder. Creative Director.<br /><em>Marketing Professional.</em></h1>
-            <div className="intro-bottom">
-              <p>I build brands, shape creative direction and connect marketing strategy with practical business growth.</p>
-              <span>RESEARCH · STRATEGY · EXECUTION · GROWTH</span>
-            </div>
-          </div>
-        </section>
-        <section className="portrait-reveal" ref={portraitSectionRef} aria-label="Portrait reveal">
-          <div className="portrait-stage">
-            <div className="portrait-scroll-copy">
-              <span>BEHIND THE WORK</span>
-              <h2>Meet<br /><em>Akib.</em></h2>
-              <p>Creative thinking, commercial perspective and a hands-on approach to building what matters.</p>
-            </div>
-            <div className="portrait-slot">
-              <img className="scroll-portrait" src="/assets/hero-akib.webp" alt="Md. Akib Hasan — Founder and Creative Director" loading="eager" />
-            </div>
-            <span className="portrait-hint">SCROLL TO EXPLORE</span>
-          </div>
-        </section>
 
         <section className="section about-section" id="about">
           <div className="section-wrap about-layout">
