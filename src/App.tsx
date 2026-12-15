@@ -112,7 +112,7 @@ function App() {
         <div id="home" className="hero-anchor">
           <HelixRibbonHero
             height="100svh"
-            screens={2.2}
+            screens={1.36}
             greeting="Building Brands."
             name="Akib Hasan"
             portrait="/assets/hero-akib.webp"
