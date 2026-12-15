@@ -6,8 +6,8 @@ import * as React from "react"
  * HelixRibbonHero — a portfolio hero on a flat colour field. The name lands
  * letter by letter beside a small portrait; scrolling pulls the two lines of
  * the name apart while a ribbon of project screenshots, bent around a helix,
- * rises through the screen and spins past. When it has gone, the first six
- * projects drop into a captioned grid.
+ * rises through the screen and spins past. The hero ends with the animation;
+ * no separate project-photo grid is shown afterward.
  *
  * The section pins its stage for "screens" screen heights of scroll. "height"
  * is the stage height and must be a definite length (default 100svh).
@@ -33,7 +33,7 @@ export interface HelixRibbonHeroProps {
   name?: string
   portrait?: string
   portraitAlt?: string
-  /** Up to twelve ride the ribbon; the first six fill the closing grid. */
+  /** Up to twelve images can appear only within the animated ribbon. */
   projects?: HelixProject[]
   brand?: string
   links?: { label: string; href: string }[]
@@ -209,10 +209,9 @@ export default function HelixRibbonHero({
   const countRef = React.useRef(null as HTMLDivElement | null)
   const footRef = React.useRef(null as HTMLDivElement | null)
   const gridRef = React.useRef(null as HTMLDivElement | null)
-  // The ribbon's lower end leaves the screen last, while the grid lands, so
-  // the grid's six sit at its upper end and are gone before their tiles arrive.
+  // Project images are used only in the animated ribbon; no closing photo grid.
   const ribbon = projects.slice(0, 12).reverse()
-  const tiles = projects.slice(0, 8)
+  const tiles: HelixProject[] = []
   const [ready, setReady] = React.useState(false)
   const [reduced, setReduced] = React.useState(false)
 
@@ -356,7 +355,7 @@ export default function HelixRibbonHero({
       L.th = L.tw / 1.5
       const capRow = 22
       const rows = Math.ceil(tiles.length / cols)
-      L.gridH = rows * (L.th + capRow) + (rows - 1) * gy
+      L.gridH = tiles.length ? rows * (L.th + capRow) + (rows - 1) * gy : 0
       L.top = navH + (mobile ? 12 : g * 0.6)
       L.slot = tiles.map((_, i) => ({ x: g + (i % cols) * (L.tw + gx), y: Math.floor(i / cols) * (L.th + capRow + gy) }))
       cards.forEach((c) => {
