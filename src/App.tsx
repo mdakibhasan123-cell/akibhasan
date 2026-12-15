@@ -9,8 +9,8 @@ import { fieldwork, projects, tools } from "@/data/portfolio";
 type Filter = "all" | "retail" | "campaigns" | "execution";
 
 const navItems = [
-  ["Home", "home"], ["About", "about"], ["Studio", "studio"],
-  ["Work", "work"], ["Experience", "experience"], ["Insights", "insights"], ["Contact", "contact"],
+  ["Home", "home"], ["About", "about"], ["Studio", "studio"], ["Ventures", "ventures"],
+  ["Work", "work"], ["Fieldwork", "fieldwork"], ["Experience", "experience"], ["Method", "methodology"], ["Capabilities", "capabilities"], ["Insights", "insights"], ["Credentials", "credentials"], ["Contact", "contact"],
 ] as const;
 
 const helixProjects: HelixProject[] = [{ src: "/assets/hero-akib.webp", title: "Founder portrait" }, { src: "/assets/personal/02.webp", title: "Professional portrait" }, { src: "/assets/personal/03.webp", title: "Personal moment" }, { src: "/assets/personal/04.webp", title: "Field visit" }, { src: "/assets/personal/05.webp", title: "Campus moment" }, { src: "/assets/personal/06.webp", title: "Professional moment" }, { src: "/assets/personal/07.webp", title: "Community visit" }, { src: "/assets/personal/08.webp", title: "Graduation" }];
@@ -147,7 +147,7 @@ function App() {
           <PortraitReveal />
           <HelixRibbonHero
             height="100svh"
-            screens={4.6}
+            screens={2.2}
             greeting="Building Brands."
             name="Akib Hasan"
             portrait="/assets/hero-akib.webp"
@@ -167,7 +167,7 @@ function App() {
             background="#ffffff"
             foreground="#111111"
             autoPlay={false}
-            fontHref="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;600;700&display=swap"
+            fontHref={null}
             className="akib-helix"
           />
         </div>
