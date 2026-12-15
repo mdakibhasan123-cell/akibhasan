@@ -80,3 +80,22 @@ body{font-family:"Anton",sans-serif}
   .main-nav a{font-size:13px}
   .eyebrow{font-size:10px}
 }
+
+
+/* Typography hierarchy and readability pass — Dec 2026 */
+:root{--sans:"Anton",sans-serif}
+body,button,input,select,textarea{font-family:"Anton",sans-serif}
+main p:not(.large-copy){font-size:15px;line-height:1.75;letter-spacing:.005em}
+.section-heading>p,.about-copy p:not(.large-copy),.studio-description>p:not(.large-copy),.venture-card p,.case-content>p,.field-caption p,.timeline-item ul,.method-card p,.insights-copy>p:not(.large-copy),.contact-copy>p{font-size:15px;line-height:1.75}
+.main-nav a,.header-cta{font-size:12px;line-height:1.4;letter-spacing:.09em}
+.eyebrow,.section-eyebrow,.timeline-date,.venture-number,.status-label,.case-number,.field-caption>span{font-size:10px;line-height:1.45;letter-spacing:.12em}
+.hrh-hint,.akib-helix .hrh-hint,.akib-helix .hrh-count,.akib-helix .hrh-cap{font-size:11px}
+.service-row p,.case-details p,.field-caption p,.method-card p,.insights-copy>p:not(.large-copy){font-size:14px;line-height:1.75}
+.section-heading h2,.about-copy h2,.studio-brand-lockup h2,.contact-copy h2{line-height:1.02}
+@media(max-width:700px){
+  main p:not(.large-copy),.section-heading>p,.about-copy p:not(.large-copy),.studio-description>p:not(.large-copy),.venture-card p,.case-content>p,.field-caption p,.timeline-item ul,.method-card p,.insights-copy>p:not(.large-copy),.contact-copy>p{font-size:14px;line-height:1.75}
+  .main-nav a,.header-cta{font-size:13px}
+  .eyebrow,.section-eyebrow,.timeline-date,.venture-number,.status-label,.case-number,.field-caption>span{font-size:10px}
+  .service-row p,.case-details p,.field-caption p,.method-card p,.insights-copy>p:not(.large-copy){font-size:14px;line-height:1.7}
+  .section-heading h2,.about-copy h2,.studio-brand-lockup h2,.contact-copy h2{line-height:1.04}
+}
