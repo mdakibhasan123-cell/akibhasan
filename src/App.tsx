@@ -101,10 +101,10 @@ function App() {
           <img src="/assets/bugichugi-logo.png" alt="" />
           <span>AKIB HASAN<small>FOUNDER & CREATIVE DIRECTOR</small></span>
         </a>
-        <button className="mobile-menu-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+        <button className="mobile-menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
-        <nav className={`main-nav ${menuOpen ? "nav-open" : ""}`} aria-label="Main navigation">
+        <nav id="main-navigation" className={`main-nav ${menuOpen ? "nav-open" : ""}`} aria-label="Main navigation">
           {navItems.map(([label, id]) => (
             <a key={id} href={`#${id}`} className={activeSection === id ? "active" : ""} onClick={closeMenu}>{label}</a>
           ))}
