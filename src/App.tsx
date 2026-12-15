@@ -15,40 +15,6 @@ const navItems = [
 
 const helixProjects: HelixProject[] = [{ src: "/assets/hero-akib.webp", title: "Founder portrait" }, { src: "/assets/personal/02.webp", title: "Professional portrait" }, { src: "/assets/personal/03.webp", title: "Personal moment" }, { src: "/assets/personal/04.webp", title: "Field visit" }, { src: "/assets/personal/05.webp", title: "Campus moment" }, { src: "/assets/personal/06.webp", title: "Professional moment" }, { src: "/assets/personal/07.webp", title: "Community visit" }, { src: "/assets/personal/08.webp", title: "Graduation" }];
 
-function PortraitReveal() {
-  const root = useRef<HTMLElement>(null);
-  const picture = useRef<HTMLImageElement>(null);
-  useEffect(() => {
-    let frame = 0;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => {
-      frame = 0;
-      if (!root.current || !picture.current) return;
-      const rect = root.current.getBoundingClientRect();
-      const sticky = root.current.firstElementChild as HTMLElement;
-      const top = parseFloat(getComputedStyle(sticky).top) || 0;
-      const run = Math.max(1, rect.height - sticky.offsetHeight);
-      const t = motion.matches ? 1 : Math.max(0, Math.min(1, (top - rect.top) / (run * .72)));
-      const eased = t * t * (3 - 2 * t);
-      picture.current.style.setProperty('--portrait-scale', String(.32 + .68 * eased));
-      picture.current.style.setProperty('--portrait-shift', `${-24 * (1 - eased)}%`);
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    motion.addEventListener('change', schedule);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); motion.removeEventListener('change', schedule); };
-  }, []);
-  return <section ref={root} className="portrait-reveal" aria-label="Introduction">
-    <div className="portrait-stage">
-      <div className="portrait-copy"><p className="portrait-kicker">Building Brands. Creating Experiences. Driving Growth.</p><h2>Md. Akib Hasan</h2><p>Founder. Creative Director. Marketing Professional.</p><a href="#contact">Let's collaborate ↗</a></div>
-      <div className="portrait-slot"><img ref={picture} src="/assets/hero-akib.webp" alt="Md. Akib Hasan — Founder, Creative Director and Marketing Professional" fetchPriority="high" /></div>
-      <span className="portrait-hint">Scroll to explore ↓</span>
-    </div>
-  </section>;
-}
-
 function SectionEyebrow({ number, children }: { number: string; children: ReactNode }) {
   return <div className="eyebrow"><span>{number}</span><i />{children}</div>;
 }
@@ -144,7 +110,6 @@ function App() {
 
       <main id="main">
         <div id="home" className="hero-anchor">
-          <PortraitReveal />
           <HelixRibbonHero
             height="100svh"
             screens={2.2}
