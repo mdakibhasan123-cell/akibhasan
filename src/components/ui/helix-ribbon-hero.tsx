@@ -89,7 +89,7 @@ export const easeSine = (t: number) => 0.5 - 0.5 * Math.cos(Math.PI * t)
 export const PHASE = {
   bio: [0, 0.06],
   split: [0.08, 0.36],
-  helix: [0.02, 0.62],
+  helix: [0.02, 0.97],
   grid: [0.53, 0.63],
   gridStagger: 0.026,
   gridScroll: [0.8, 1],
