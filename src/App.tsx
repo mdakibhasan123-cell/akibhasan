@@ -9,8 +9,12 @@ import { fieldwork, projects, tools } from "@/data/portfolio";
 type Filter = "all" | "retail" | "campaigns" | "execution";
 
 const navItems = [
-  ["Home", "home"], ["About", "about"], ["Studio", "studio"], ["Ventures", "ventures"],
-  ["Work", "work"], ["Fieldwork", "fieldwork"], ["Experience", "experience"], ["Method", "methodology"], ["Capabilities", "capabilities"], ["Insights", "insights"], ["Credentials", "credentials"], ["Contact", "contact"],
+  ["Home", "home"],
+  ["About", "about"],
+  ["Experience", "experience"],
+  ["Work", "work"],
+  ["Ventures", "studio"],
+  ["Contact", "contact"],
 ] as const;
 
 const helixProjects: HelixProject[] = [{ src: "/assets/hero-akib.webp", title: "Founder portrait" }, { src: "/assets/personal/02.webp", title: "Professional portrait" }, { src: "/assets/personal/03.webp", title: "Personal moment" }, { src: "/assets/personal/04.webp", title: "Field visit" }, { src: "/assets/personal/05.webp", title: "Campus moment" }, { src: "/assets/personal/06.webp", title: "Professional moment" }, { src: "/assets/personal/07.webp", title: "Community visit" }, { src: "/assets/personal/08.webp", title: "Graduation" }];
@@ -105,7 +109,6 @@ function App() {
             <a key={id} href={`#${id}`} className={activeSection === id ? "active" : ""} onClick={closeMenu}>{label}</a>
           ))}
         </nav>
-        <a className="header-cta" href="#contact">Let's talk <ArrowUpRight size={15} /></a>
       </header>
 
       <main id="main">
