@@ -240,6 +240,7 @@ function App() {
             <div className="case-grid">
               {projects.map((project, index) => <article className={`case-card reveal ${expandedProject === index ? "case-expanded" : ""}`} key={project.title}>
                 <div className="case-number">{String(index + 1).padStart(2, "0")} / {project.category}</div>
+                {project.image ? <div className="case-image"><img src={project.image} alt={`${project.title} — selected project visual`} loading="lazy" /><span>Selected project visual</span></div> : <div className="case-visual-placeholder" aria-label={`No project photograph supplied for ${project.title}`}><span>PROJECT OVERVIEW</span><strong>{project.title}</strong></div>}
                 <div className="case-content"><h3>{project.title}</h3><p>{project.intro}</p><button className="details-toggle" onClick={() => setExpandedProject(expandedProject === index ? null : index)} aria-expanded={expandedProject === index}>{expandedProject === index ? "Close details" : "Project details"}{expandedProject === index ? <Minus size={15}/> : <Plus size={15}/>}</button>
                   {expandedProject === index && <div className="case-details"><div><b>Contribution</b><p>{project.role}</p></div><div><b>Related experience</b><p>{project.experience}</p></div></div>}
                 </div>
