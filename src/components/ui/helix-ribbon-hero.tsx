@@ -411,8 +411,9 @@ export default function HelixRibbonHero({
         const phi = hx.spin
         const screwY = -(L.pitch * phi) / (Math.PI * 2)
         const centre = -(span / 2) + screwY
+        const ribbonScale = 0.58 + 0.62 * easeOut(hx.t)
         group.style.transform =
-          "translate3d(" + px(-W * 0.04) + "," + px(rise - centre) + "," + px(-L.R) + ") rotateZ(" + HELIX.tiltZ + "deg) rotateX(" + HELIX.tiltX + "deg)"
+          "translate3d(" + px(-W * 0.04) + "," + px(rise - centre) + "," + px(-L.R) + ") rotateZ(" + HELIX.tiltZ + "deg) rotateX(" + HELIX.tiltX + "deg) scale(" + ribbonScale.toFixed(3) + ")"
         screw.style.transform = "rotateY(" + ((phi * 180) / Math.PI).toFixed(3) + "deg) translateY(" + px(screwY) + ")"
         for (let k = 0; k < slices.length; k++) {
           const i = Math.floor(k / (2 * S))
