@@ -388,7 +388,7 @@ export default function HelixRibbonHero({
         const y = Number(el.dataset.y)
         el.style.transform = "translate3d(" + px(x) + "," + px(y) + "," + px(z) + ")"
         el.style.opacity = calm ? String(out) : hd.gone ? "0" : "1"
-        if (el === port && !calm) el.style.scale = String(1 + 0.72 * easeOut(seg(p, 0.02, 0.48)))
+        if (el === port && !calm) el.style.scale = String(1 + (L.W < 720 ? 2.4 : 0.72) * easeOut(seg(p, 0.02, 0.48)))
       }
       setHead(l1, calm ? 0 : hd.l1 * shift)
       setHead(port, calm ? 0 : hd.l1 * shift)
