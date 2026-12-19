@@ -103,3 +103,50 @@ main p:not(.large-copy){font-size:15px;line-height:1.75;letter-spacing:.005em}
 
 /* Hero should remain a focused animation: no duplicate nav, counter or footer copy. */
 .akib-helix .hrh-nav,.akib-helix .hrh-count,.akib-helix .hrh-foot{display:none!important}
+
+
+/* Approved three-font system: Anton / Plus Jakarta Sans / Playfair Display */
+:root{
+  --display:"Anton",sans-serif;
+  --sans:"Plus Jakarta Sans",sans-serif;
+  --serif:"Playfair Display",Georgia,serif;
+}
+html,body,button,input,select,textarea{font-family:var(--sans)}
+body{font-size:16px}
+.site-header,.wordmark,.wordmark small,.main-nav a,.header-cta,
+.eyebrow,.text-link,.details-toggle,.filter-bar button,.tool-chip,
+.contact-form label,.submit-button,.status-label,.timeline-date,
+.field-caption>span,.footer-brand span{font-family:var(--sans)}
+.akib-helix,.akib-helix .hrh-stage,.akib-helix .hrh-line,
+.akib-helix .hrh-cap{font-family:var(--display)!important}
+.akib-helix .hrh-line{font-size:clamp(64px,10vw,150px);line-height:.92;letter-spacing:-.025em}
+.section-heading h2,.about-copy h2,.studio-brand-lockup h2,
+.venture-card h3,.case-content h3,.timeline-item h3,
+.method-card h3,.contact-copy h2,.photo-dialog figcaption b,
+.large-copy,.signature,.footer-brand{font-family:var(--serif)}
+.section-heading h2,.about-copy h2,.studio-brand-lockup h2,.contact-copy h2{font-weight:400}
+.section-heading h2 em,.about-copy h2 em,.studio-brand-lockup h2 em,
+.venture-card h3 em,.contact-copy h2 em{font-family:var(--sans);font-weight:700}
+.proof-inner strong,.method-card>span,.venture-mark,
+.case-number{font-family:var(--display)}
+main p:not(.large-copy),.timeline li,.contact-copy>p,
+.section-heading>p,.about-copy p:not(.large-copy),
+.studio-description>p:not(.large-copy),.venture-card p,
+.case-content>p,.case-details p,.field-caption p,
+.method-card p,.insights-copy>p:not(.large-copy),
+.credential-list span,.form-note{font-family:var(--sans);font-size:15px;line-height:1.75}
+.main-nav a,.header-cta{font-size:12px;letter-spacing:.04em}
+.eyebrow,.timeline-date,.status-label,.case-number,
+.field-caption>span{font-size:10px;letter-spacing:.1em}
+.text-link,.details-toggle,.filter-bar button,.tool-chip,
+.contact-form label,.submit-button{font-size:11px;letter-spacing:.04em}
+@media(max-width:700px){
+  .akib-helix .hrh-line{font-size:clamp(52px,12vw,88px)}
+  main p:not(.large-copy),.timeline li,.contact-copy>p,
+  .section-heading>p,.about-copy p:not(.large-copy),
+  .studio-description>p:not(.large-copy),.venture-card p,
+  .case-content>p,.case-details p,.field-caption p,
+  .method-card p,.insights-copy>p:not(.large-copy),
+  .credential-list span,.form-note{font-size:14px;line-height:1.7}
+  .main-nav a{font-size:13px}
+}
