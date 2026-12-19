@@ -99,3 +99,7 @@ main p:not(.large-copy){font-size:15px;line-height:1.75;letter-spacing:.005em}
   .service-row p,.case-details p,.field-caption p,.method-card p,.insights-copy>p:not(.large-copy){font-size:14px;line-height:1.7}
   .section-heading h2,.about-copy h2,.studio-brand-lockup h2,.contact-copy h2{line-height:1.04}
 }
+
+
+/* Hero should remain a focused animation: no duplicate nav, counter or footer copy. */
+.akib-helix .hrh-nav,.akib-helix .hrh-count,.akib-helix .hrh-foot{display:none!important}
