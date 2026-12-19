@@ -129,9 +129,9 @@ function App() {
               { label: "Contact", href: "#contact" },
             ]}
             cta={{ label: "Let's collaborate ↗", href: "#contact" }}
-            count="08 PERSONAL MOMENTS"
-            bio="A marketing professional and entrepreneur working across brand development, creative direction, digital growth and business development."
-            scrollHint="Scroll to explore ↓"
+            count=""
+            bio=""
+            scrollHint=""
             background="#ffffff"
             foreground="#111111"
             autoPlay={false}
@@ -195,7 +195,7 @@ function App() {
 
         <section className="section work-section" id="work">
           <div className="section-wrap">
-            <div className="section-heading work-heading reveal"><SectionEyebrow number="04">SELECTED WORK & CASE STUDIES</SectionEyebrow><h2>Ideas, translated<br />into <em>experience.</em></h2><p>Selected work drawn from real-world marketing activity and the visual material in this portfolio. Responsibilities are described without adding unverified outcomes.</p></div>
+            <div className="section-heading work-heading reveal"><SectionEyebrow number="04">SELECTED PROJECTS</SectionEyebrow><h2>Ideas, translated<br />into <em>experience.</em></h2><p>A selection of projects and professional experience across branding, creative direction, digital marketing and trade marketing. Contributions are outlined without implying unverified outcomes.</p></div>
             <div className="case-grid">
               {projects.map((project, index) => <article className={`case-card reveal ${expandedProject === index ? "case-expanded" : ""}`} key={project.title}>
                 <div className="case-number">{String(index + 1).padStart(2, "0")} / {project.category}</div>
